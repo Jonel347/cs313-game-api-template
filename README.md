@@ -1,12 +1,13 @@
-# [Your Game Title] API
+# Library Mayhem API
 
-Backend API for **[Your Game Title]**, a tournament game for the SorSU Bulan Campus library.
-CS 313 Software Engineering 1, A.Y. 2026-2027.
+Backend API for **Library Mayhem**, a multiplayer library game for the SorSU Bulan Campus library.
 
-- Developer: [Your full name] ([your GitHub username]), BSCS [3-1 or 3-2]
-- Group and game concept: [Group name]
+CS 313 Software Engineering 1, A.Y. 2026–2027.
 
-This is my own build of my group's game concept. Every commit in this repository was made by me, with Git, on my own computer or in my own Codespace.
+- **Developer:** Jonel C. Bondad (Jonel347), BSCS 3-2
+- **Group and game concept:** Team 12 (3-2)
+
+This repository contains my individual backend implementation of my group's game concept.
 
 ## Tech stack
 
@@ -19,34 +20,40 @@ This is my own build of my group's game concept. Every commit in this repository
 
 ## Setup
 
-```
-git clone [repository-url]
-cd [folder-name]
+Clone the repository:
+
+```bash
+git clone https://github.com/Jonel347/cs313-game-api-template.git
+cd cs313-game-api-template
 npm install
 ```
 
-Copy `.env.example` to `.env`, then put your own PostgreSQL password in `DB_PASSWORD`.
+Copy `.env.example` to `.env`, then enter your own PostgreSQL password in `DB_PASSWORD`.
 
-```
-npm run db:create     (first time only)
+Run the following commands:
+
+```bash
+npm run db:create
 npm run db:migrate
 npm run db:seed
 npm run db:check
 npm run dev
 ```
 
+Note: Run `db:create` only when creating the database for the first time.
+
 ## Environment variables
 
 | Key | Example | Purpose |
 |---|---|---|
-| NODE_ENV | development | Which config block to use |
-| PORT | 3001 | Port the API listens on (the library assigns the final port at deployment) |
+| NODE_ENV | development | Which configuration block to use |
+| PORT | 3001 | Port the API listens on |
 | DB_HOST | 127.0.0.1 | PostgreSQL host |
 | DB_PORT | 5432 | PostgreSQL port |
-| DB_NAME | your_game_slug | Database name: your game slug, with underscores |
+| DB_NAME | library_mayhem | Database name |
 | DB_USER | postgres | Database user |
 | DB_PASSWORD | (your own) | Database password. Never commit this. |
-| HUB_API_KEY | dev-hub-key | Key the Library Game Hub sends to read results. The library gives the real one at deployment. |
+| HUB_API_KEY | dev-hub-key | Key used by the Library Game Hub to access results |
 
 ## Endpoints (Hub Contract v1.2)
 
@@ -54,25 +61,34 @@ Base URL: `http://localhost:3001/api/v1`
 
 | Method | Path | Purpose | Success |
 |---|---|---|---|
-| GET | /health | Is the API up and can it reach the database? | 200 (503 when the database is down) |
-| GET | /game-info | Slug, name, group, developer, description, player limits, version | 200 |
-| GET | /results | Finished games, every player, and the top 3. Needs the `X-Hub-Key` header. Optional `?since=` | 200 (401 without the key) |
+| GET | /health | Checks API status and database connection | 200 (503 when database is down) |
+| GET | /game-info | Returns game information and player limits | 200 |
+| GET | /results | Returns finished games, player information, and top players. Requires the `X-Hub-Key` header. Supports optional `?since=` | 200 (401 without the key) |
 
 ## What "completed" means in my game
 
-[One or two sentences: when does a player count as having completed a game? For example: "A player completed the game when they answered every question, even if some answers were wrong or timed out."]
+A game session is considered completed when its status is marked as finished. The session stores the participating players and their game results.
 
 ## Tables
 
-[List your tables, one line each, in the order of your migrations.]
+The database contains the following tables in migration order:
+
+1. `users`
+2. `question_sets`
+3. `questions`
+4. `choices`
+5. `game_sessions`
+6. `players`
+7. `game_answers`
 
 ## Database scripts
 
 | Command | What it does |
 |---|---|
-| npm run db:migrate | Runs migrations that have not run yet |
-| npm run db:migrate:status | Lists every migration as up or down |
-| npm run db:seed | Loads the seed data |
-| npm run db:check | Counts the rows in every table |
-| npm run db:reset | Empties the database, rebuilds every table and reloads the seed data |
-| npm run check | Runs the same automatic check that GitHub runs after every push |
+| `npm run db:create` | Creates the database |
+| `npm run db:migrate` | Runs migrations that have not run yet |
+| `npm run db:migrate:status` | Lists every migration as up or down |
+| `npm run db:seed` | Loads the seed data |
+| `npm run db:check` | Counts the rows in every table |
+| `npm run db:reset` | Rebuilds the database and reloads seed data |
+| `npm run check` | Runs the automated project checks |
