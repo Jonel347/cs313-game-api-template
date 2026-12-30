@@ -1,4 +1,3 @@
-```javascript
 'use strict';
 
 module.exports = {
@@ -79,4 +78,3 @@ module.exports = {
         await queryInterface.dropTable('game_sessions');
     }
 };
-```
