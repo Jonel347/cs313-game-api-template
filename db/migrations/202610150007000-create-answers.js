@@ -1,3 +1,4 @@
+
 'use strict';
 
 module.exports = {
@@ -34,7 +35,7 @@ module.exports = {
 
             choice_id: {
                 type: Sequelize.INTEGER,
-                allowNull: false,
+                allowNull: true,
                 references: {
                     model: 'choices',
                     key: 'choice_id'
@@ -45,7 +46,7 @@ module.exports = {
 
             is_correct: {
                 type: Sequelize.BOOLEAN,
-                allowNull: false,
+                allowNull: false
             },
 
             response_time_ms: {
@@ -55,7 +56,7 @@ module.exports = {
 
             stars_earned: {
                 type: Sequelize.INTEGER,
-                allowNUll: false,
+                allowNull: false,
                 defaultValue: 0
             },
 
@@ -68,6 +69,6 @@ module.exports = {
     },
 
     async down(queryInterface) {
-        await queryInterface.dropTable('answers');
+        await queryInterface.dropTable('game_answers');
     }
 };

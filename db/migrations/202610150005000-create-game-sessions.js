@@ -1,3 +1,4 @@
+```javascript
 'use strict';
 
 module.exports = {
@@ -51,7 +52,7 @@ module.exports = {
 
             ended_at: {
                 type: Sequelize.DATE,
-                allowNUll: false
+                allowNull: true
             },
 
             time_limit_seconds: {
@@ -78,3 +79,4 @@ module.exports = {
         await queryInterface.dropTable('game_sessions');
     }
 };
+```
