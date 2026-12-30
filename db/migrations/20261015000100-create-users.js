@@ -16,6 +16,17 @@ module.exports = {
         unique: true
       },
 
+      full_name: {
+        type: Sequelize.STRING(100),
+        allowNull: false
+      },
+
+      email: {
+        type: Sequelize.STRING(255),
+        allowNull: false,
+        unique: true
+      },
+
       username: {
         type: Sequelize.STRING(50),
         allowNull: false,
