@@ -67,7 +67,7 @@ Base URL: `http://localhost:3001/api/v1`
 
 ## What "completed" means in my game
 
-A game session is considered completed when its status is marked as finished. The session stores the participating players and their game results.
+A game session is considered finished when its status is CLOSED and it has an ended_at timestamp. A player is considered completed when the players.completed field is true. The final results include each player's school ID, nickname, score, and completion status.
 
 ## Tables
 

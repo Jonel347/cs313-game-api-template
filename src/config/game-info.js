@@ -2,7 +2,7 @@
 const pkg = require('../../package.json');
 
 module.exports = {
-  slug: 'library_mayhem',
+  slug: 'library-mayhem',
   name: 'Library Mayhem',
   team: 'Team 12 (3-2)',
   developer: 'Jonel347',

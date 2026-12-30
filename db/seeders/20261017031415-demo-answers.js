@@ -5,7 +5,7 @@ module.exports = {
     const db = queryInterface.sequelize;
 
     const [[session]] = await db.query(
-      "SELECT session_id FROM game_sessions WHERE session_code = 'LIB001'"
+      "SELECT session_id FROM game_sessions WHERE session_code = '209901'"
     );
 
     const [players] = await db.query(`
@@ -139,7 +139,7 @@ module.exports = {
       WHERE session_id = (
         SELECT session_id
         FROM game_sessions
-        WHERE session_code = 'LIB001'
+        WHERE session_code = '209901'
       )
     `);
 
