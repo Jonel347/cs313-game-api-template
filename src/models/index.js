@@ -33,12 +33,12 @@ QuestionSet.belongsTo(User, {
 
 // Question Set → Questions
 QuestionSet.hasMany(Question, {
-  foreignKey: 'set_id',
+  foreignKey: 'question_set_id',
   as: 'questions'
 });
 
 Question.belongsTo(QuestionSet, {
-  foreignKey: 'set_id',
+  foreignKey: 'question_set_id',
   as: 'questionSet'
 });
 

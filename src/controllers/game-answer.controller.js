@@ -2,7 +2,10 @@ const service = require('../services/game-answer.service');
 
 async function getAnswers(req, res, next) {
   try {
-    const answers = await service.getAnswersByPlayerId(req.params.playerId);
+    const answers = await service.getAnswersByPlayerId(
+      Number(req.params.playerId),
+      req.user
+    );
 
     res.status(200).json(answers);
   } catch (error) {
@@ -16,25 +19,17 @@ async function submitAnswer(req, res, next) {
       player_id,
       question_id,
       choice_id,
-      is_correct,
-      response_time_ms,
-      stars_earned
+      response_time_ms
     } = req.body;
 
-    if (!player_id || !question_id || is_correct === undefined) {
-      return res.status(400).json({
-        error: 'player_id, question_id, and is_correct are required'
-      });
-    }
-
     const answer = await service.submitAnswer({
-      player_id,
-      question_id,
-      choice_id: choice_id || null,
-      is_correct,
-      response_time_ms: response_time_ms || null,
-      stars_earned: stars_earned || 0
-    });
+      player_id: Number(player_id),
+      question_id: Number(question_id),
+      choice_id: choice_id == null ? null : Number(choice_id),
+      response_time_ms: response_time_ms == null
+        ? null
+        : Number(response_time_ms)
+    }, req.user);
 
     res.status(201).json(answer);
   } catch (error) {

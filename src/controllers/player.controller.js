@@ -28,27 +28,13 @@ async function joinSession(req, res, next) {
       });
     }
 
-    const { user_id, nickname } = req.body;
-
-    if (!user_id || !nickname) {
-      return res.status(400).json({
-        error: 'user_id and nickname are required'
-      });
-    }
-
     const result = await service.joinSession(
-      session.session_id,
-      user_id,
-      nickname
+      session,
+      req.user.user_id,
+      req.body.nickname
     );
 
-    if (result.error === 'ALREADY_JOINED') {
-      return res.status(409).json({
-        error: 'User has already joined this session'
-      });
-    }
-
-    res.status(201).json(result.player);
+    res.status(result.status).json(result.player);
   } catch (error) {
     next(error);
   }

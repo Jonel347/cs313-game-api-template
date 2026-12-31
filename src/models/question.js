@@ -16,25 +16,20 @@ module.exports = (sequelize, DataTypes) => {
         allowNull: false
       },
 
-      question_number: {
-        type: DataTypes.INTEGER,
-        allowNull: false
-      },
-
-      question_text: {
+      prompt: {
         type: DataTypes.TEXT,
         allowNull: false
       },
 
-      time_limit_seconds: {
-        type: DataTypes.INTEGER,
+      correct_answer: {
+        type: DataTypes.TEXT,
         allowNull: false
       },
 
-      created_at: {
-        type: DataTypes.DATE,
+      points: {
+        type: DataTypes.INTEGER,
         allowNull: false,
-        defaultValue: DataTypes.NOW
+        defaultValue: 1
       }
     },
     {
