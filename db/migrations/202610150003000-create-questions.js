@@ -16,7 +16,9 @@ module.exports = {
                 references: {
                     model: 'question_sets',
                     key: 'question_set_id'
-                }
+                },
+                onUpdate: 'CASCADE',
+                onDelete: 'CASCADE'
             },
 
             prompt: {

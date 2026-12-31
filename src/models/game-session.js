@@ -30,7 +30,7 @@ module.exports = (sequelize, DataTypes) => {
       status: {
         type: DataTypes.STRING(20),
         allowNull: false,
-        defaultValue: 'WAITING'
+        defaultValue: 'LOBBY'
       },
 
       started_at: {

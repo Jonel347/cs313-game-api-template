@@ -22,12 +22,12 @@ module.exports = {
 
     await queryInterface.bulkInsert('game_sessions', [
       {
-        session_code: 'LIB001',
+        session_code: '209901',
         host_user_id: host.user_id,
         question_set_id: questionSet.question_set_id,
-        status: 'WAITING',
-        started_at: null,
-        ended_at: null,
+        status: 'CLOSED',
+        started_at: new Date('2026-12-30T10:00:00Z'),
+        ended_at: new Date('2026-12-30T10:05:00Z'),
         time_limit_seconds: 300,
         chaos_meter: 0,
       },
@@ -36,7 +36,7 @@ module.exports = {
 
   async down(queryInterface) {
     await queryInterface.bulkDelete('game_sessions', {
-      session_code: 'LIB001',
+      session_code: '209901',
     });
   },
 };

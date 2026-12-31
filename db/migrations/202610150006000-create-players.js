@@ -34,7 +34,7 @@ module.exports = {
 
             nickname: {
                 type: Sequelize.STRING(50),
-                allowNull: false,
+                allowNull: false
             },
 
             score: {
@@ -51,8 +51,14 @@ module.exports = {
 
             joined_at: {
                 type: Sequelize.DATE,
-                allowNUll: false,
+                allowNull: false,
                 defaultValue: Sequelize.literal('CURRENT_TIMESTAMP')
+            }
+        }, {
+            uniqueKeys: {
+                unique_player_per_session: {
+                    fields: ['session_id', 'user_id']
+                }
             }
         });
     },

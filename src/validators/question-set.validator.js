@@ -1,38 +1,50 @@
-function validateCreate(data) {
-  const errors = [];
+const { body, param } = require('express-validator');
 
-  if (!data.owner_user_id) {
-    errors.push('owner_user_id is required');
-  }
+const questionSetIdRules = [
+  param('id')
+    .isInt({ min: 1 })
+    .withMessage('Question set ID must be a positive integer.')
+];
 
-  if (!data.title || data.title.trim() === '') {
-    errors.push('title is required');
-  }
+const createQuestionSetRules = [
+  body('title')
+    .isString()
+    .withMessage('Title must be text.')
+    .bail()
+    .trim()
+    .notEmpty()
+    .withMessage('Title is required.')
+    .bail()
+    .isLength({ max: 100 })
+    .withMessage('Title must not exceed 100 characters.'),
 
-  if (data.title && data.title.length > 150) {
-    errors.push('title must not exceed 150 characters');
-  }
+  body('description')
+    .optional({ nullable: true })
+    .isString()
+    .withMessage('Description must be text.')
+];
 
-  return errors;
-}
+const updateQuestionSetRules = [
+  body('title')
+    .optional()
+    .isString()
+    .withMessage('Title must be text.')
+    .bail()
+    .trim()
+    .notEmpty()
+    .withMessage('Title must not be empty.')
+    .bail()
+    .isLength({ max: 100 })
+    .withMessage('Title must not exceed 100 characters.'),
 
-function validateUpdate(data) {
-  const errors = [];
-
-  if (data.title !== undefined) {
-    if (typeof data.title !== 'string' || data.title.trim() === '') {
-      errors.push('title must not be empty');
-    }
-
-    if (data.title.length > 150) {
-      errors.push('title must not exceed 150 characters');
-    }
-  }
-
-  return errors;
-}
+  body('description')
+    .optional({ nullable: true })
+    .isString()
+    .withMessage('Description must be text.')
+];
 
 module.exports = {
-  validateCreate,
-  validateUpdate
+  questionSetIdRules,
+  createQuestionSetRules,
+  updateQuestionSetRules
 };

@@ -5,7 +5,7 @@ module.exports = {
     const db = queryInterface.sequelize;
 
     const [[session]] = await db.query(
-      "SELECT session_id FROM game_sessions WHERE session_code = 'LIB001'"
+      "SELECT session_id FROM game_sessions WHERE session_code = '209901'"
     );
 
     const [users] = await db.query(`
@@ -29,14 +29,14 @@ module.exports = {
         user_id: users[0].user_id,
         nickname: 'Bookworm',
         score: 30,
-        completed: false,
+        completed: true,
       },
       {
         session_id: session.session_id,
         user_id: users[1].user_id,
         nickname: 'Page Turner',
         score: 20,
-        completed: false,
+        completed: true,
       },
       {
         session_id: session.session_id,
@@ -52,7 +52,7 @@ module.exports = {
     const db = queryInterface.sequelize;
 
     const [[session]] = await db.query(
-      "SELECT session_id FROM game_sessions WHERE session_code = 'LIB001'"
+      "SELECT session_id FROM game_sessions WHERE session_code = '209901'"
     );
 
     if (session) {
